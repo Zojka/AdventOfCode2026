@@ -9,3 +9,9 @@ def read_day1(infile: str) -> List[int]:
             nums.append(int(line))
             line = f.readline().strip()
     return nums
+
+def read_day2(infile: str) -> str:
+    """Load data as a simple string"""
+    with open(infile, 'r') as f:
+        data = f.read().strip()
+    return data
