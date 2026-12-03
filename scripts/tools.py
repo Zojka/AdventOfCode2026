@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Tuple
 
 def read_day1(infile: str) -> List[int]:
     """ Read data fromm day1 and return as a list of numbers)"""
@@ -15,3 +15,16 @@ def read_day2(infile: str) -> str:
     with open(infile, 'r') as f:
         data = f.read().strip()
     return data
+
+def read_day3(infile: str) -> List[Tuple]:
+    """Load tree indices"""
+    with open(infile, 'r') as f:
+        tree_indices = []
+        i = 0
+        line = f.readline().strip()
+        while len(line) > 0:
+            indices = [(i, j) for j, x in enumerate(line) if x == "#"]
+            tree_indices += indices
+            line = f.readline().strip()
+            i += 1
+    return tree_indices
