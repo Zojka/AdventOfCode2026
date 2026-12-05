@@ -34,3 +34,17 @@ def read_day4(infile: str) -> List[str]:
     with open(infile, 'r') as f:
         barcodes = f.read().splitlines()
     return barcodes
+
+def read_day5(infile: str) -> set:
+    """Load day5 buttons and return list of instructions"""
+
+    with open(infile, "r") as f:
+        inbut = f.readline().strip().split()
+        new_buttons = []
+        for i in range(len(inbut)):
+            if len(inbut[i]) > 0:
+                new_but = inbut[i][1:-1]
+                new_buttons.append(new_but)
+        return new_buttons
+
+
