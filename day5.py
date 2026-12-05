@@ -100,7 +100,7 @@ def second_part(buttons):
     print(sum(new_result))
 
 def perform_step(buttons, result):
-    new_result = set()
+    new_result = result.copy()
     for res in result:
         for button in buttons:
             new_result.add(perform_action_part2(button, res))
