@@ -28,3 +28,9 @@ def read_day3(infile: str) -> List[Tuple]:
             line = f.readline().strip()
             i += 1
     return tree_indices
+
+def read_day4(infile: str) -> List[str]:
+    """Load day4 input and return as list of strings"""
+    with open(infile, 'r') as f:
+        barcodes = f.read().splitlines()
+    return barcodes
