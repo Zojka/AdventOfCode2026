@@ -47,4 +47,21 @@ def read_day5(infile: str) -> set:
                 new_buttons.append(new_but)
         return new_buttons
 
+def read_day6(infile: str) -> dict:
+    """Read connections into a dict"""
 
+    edges = []
+    nodes = []
+    with open(infile, 'r') as f:
+        line = f.readline().strip().split("-")
+        while len(line[0]) > 0:
+            connections = line[1].split(",")
+            for i in connections:
+                if (line[0], i) not in edges and ([i], line[0]) not in edges:
+                    edges.append((line[0], i))
+                if line[0] not in nodes:
+                    nodes.append(line[0])
+                if i not in nodes:
+                    nodes.append(i)
+            line = f.readline().strip().split("-")
+    return nodes, edges
