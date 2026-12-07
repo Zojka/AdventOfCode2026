@@ -65,3 +65,45 @@ def read_day6(infile: str) -> dict:
                     nodes.append(i)
             line = f.readline().strip().split("-")
     return nodes, edges
+
+def read_day7(infile: str) -> dict:
+    """read instructions to a dict"""
+    instruction_dict = {}
+    with open(infile, 'r') as f:
+        line = f.readline().strip().split()
+        while len(line) > 0:
+            if line[2] == "at": # direct position
+                instruction_dict[line[0]] = ("at", int(line[-1].split(",")[0]), int(line[-1].split(",")[1]))
+            elif line[-2] == "from": # tuple ("from", x_dir, y_dir, start_point)
+                instruction_dict[line[0]] = ("from", int(line[2].split(",")[0]), int(line[2].split(",")[1]), line[-1])
+            else: # between 
+                instruction_dict[line[0]] = ("between", line[3], line[5])
+            line = f.readline().strip().split()
+    return instruction_dict
+
+def read_day7_part2(infile: str) -> dict:
+    """read instructions to a dict, one point can have multiple instructions"""
+    instruction_dict = {}
+    with open(infile, 'r') as f:
+        line = f.readline().strip().split()
+        while len(line) > 0:
+            if line[2] == "at": # direct position
+                if line[0] in instruction_dict.keys():
+                    instruction_dict[line[0]].append(("at", int(line[-1].split(",")[0]), int(line[-1].split(",")[1])))
+                else:
+                    instruction_dict[line[0]] = [("at", int(line[-1].split(",")[0]), int(line[-1].split(",")[1]))]
+            
+            elif line[-2] == "from": # tuple ("from", x_dir, y_dir, start_point)
+                if line[0] in instruction_dict.keys():
+                    instruction_dict[line[0]].append(("from", int(line[2].split(",")[0]), int(line[2].split(",")[1]), line[-1]))
+                else:
+
+                    instruction_dict[line[0]] = [("from", int(line[2].split(",")[0]), int(line[2].split(",")[1]), line[-1])]
+            
+            else: # between 
+                if line[0] in instruction_dict.keys():
+                    instruction_dict[line[0]].append(("between", line[3], line[5]))
+                else:
+                    instruction_dict[line[0]] = [("between", line[3], line[5])]
+            line = f.readline().strip().split()
+    return instruction_dict
