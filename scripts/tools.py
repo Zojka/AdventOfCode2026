@@ -107,3 +107,13 @@ def read_day7_part2(infile: str) -> dict:
                     instruction_dict[line[0]] = [("between", line[3], line[5])]
             line = f.readline().strip().split()
     return instruction_dict
+
+
+def read_day8(infile: str) -> tuple:
+
+    with open(infile, 'r') as f:
+        lines = f.readlines()
+        seed = lines[0].strip().split()[-1]
+        start = int(lines[1].strip().split()[-1])
+        length = int(lines[2].strip().split()[-1])
+    return seed, start, length
