@@ -1,4 +1,5 @@
 from typing import List, Tuple
+import numpy as np
 
 def read_day1(infile: str) -> List[int]:
     """ Read data fromm day1 and return as a list of numbers)"""
@@ -117,3 +118,10 @@ def read_day8(infile: str) -> tuple:
         start = int(lines[1].strip().split()[-1])
         length = int(lines[2].strip().split()[-1])
     return seed, start, length
+
+
+def read_day9(infile: str):
+    """Return a numpy matrix"""
+    with open(infile, 'r') as f:
+        matrix = np.array([list(line.strip()) for line in f])
+    return matrix
